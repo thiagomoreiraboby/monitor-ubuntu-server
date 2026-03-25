@@ -1,0 +1,24 @@
+﻿services:
+  monitoramento-pc:
+    image: ${IMAGE_NAME:-thiagomoreiraboby/monitor-ubuntu-server:latest}
+    build:
+      context: .
+    container_name: monitoramento-pc
+    pid: host
+    environment:
+      MONITOR_MODE: ${MONITOR_MODE:-local}
+      MONITOR_TARGET_NAME: ${MONITOR_TARGET_NAME:-Ubuntu Host}
+      HOST_ROOT: ${HOST_ROOT:-/hostfs}
+      HOST_PROC: ${HOST_PROC:-/proc}
+      PORT: ${PORT:-8080}
+      REFRESH_SECONDS: ${REFRESH_SECONDS:-5}
+      SSH_HOST: ${SSH_HOST:-}
+      SSH_PORT: ${SSH_PORT:-22}
+      SSH_USER: ${SSH_USER:-}
+      SSH_KEY_PATH: ${SSH_KEY_PATH:-}
+      SSH_EXTRA_ARGS: ${SSH_EXTRA_ARGS:-}
+    ports:
+      - "${PORT:-8080}:8080"
+    volumes:
+      - /:/hostfs:ro,rslave
+    restart: unless-stopped
